@@ -41,8 +41,7 @@
       overflow-x: hidden;
     }
 
-   
-      .floating-logo {
+    .floating-logo {
       position: fixed;
       top: 25px;
       left: 35px;
@@ -66,8 +65,7 @@
       filter: drop-shadow(0 0 8px rgba(57, 255, 20, 0.25));
     }
 
-
-     .right-nav-dock {
+    .right-nav-dock {
       position: fixed;
       top: 50%;
       right: 0;
@@ -148,7 +146,6 @@
       transform: translateX(-3px);
       text-shadow: 0 0 8px rgba(57, 255, 20, 0.4);
     }
-
 
     /* Main layout */
     .layout-container {
@@ -275,7 +272,6 @@
       align-items: flex-start;
     }
 
-   
     .hero-main-cluster {
       display: flex;
       align-items: flex-end;
@@ -284,7 +280,6 @@
       max-width: 100%;
     }
 
- 
     .title-block {
       display: inline-flex;
       flex-direction: column;
@@ -302,7 +297,6 @@
       word-break: break-word;
     }
 
- 
     .hero-sub-row {
       display: flex;
       align-items: center;
@@ -375,10 +369,14 @@
       height: 104px;
       border: 4px solid #3f3f46;
       border-radius: 50%;
+      overflow: hidden;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8), 0 0 15px rgba(123, 44, 191, 0.4);
-      animation: vinylSpin 3s linear infinite;
       transition: all 0.5s ease;
       display: block;
+    }
+
+    .vinyl-player.is-playing .vinyl-disc-lg {
+      animation: vinylSpin 3s linear infinite;
     }
 
     .vinyl-center-lg {
@@ -449,7 +447,6 @@
       top: -22px;
       left: -14px;
       opacity: 1;
-      animation: vinylSpin 3s linear infinite;
     }
 
     .vinyl-disc-sm {
@@ -457,8 +454,13 @@
       height: 88px;
       border: 4px solid #52525b;
       border-radius: 50%;
+      overflow: hidden;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85), 0 0 15px rgba(255, 23, 68, 0.4);
       display: block;
+    }
+
+    .vinyl-player.is-playing .vinyl-disc-sm {
+      animation: vinylSpin 3s linear infinite;
     }
 
     .vinyl-center-sm {
@@ -643,14 +645,12 @@
       to { transform: rotate(360deg); }
     }
 
-   
- 
     .socials-bar {
       display: flex;
       align-items: center;
       gap: 18px;
       height: 120px;
-      padding-top: 28px; /* Vertically centers icons with the music player card body */
+      padding-top: 28px;
       z-index: 35;
     }
 
@@ -924,7 +924,6 @@
       text-shadow: 0 0 12px var(--purple-glow);
     }
 
-  
     @media (max-width: 900px) {
       body {
         padding: 0 10px 40px;
@@ -1048,7 +1047,7 @@
 </head>
 <body>
 
-  <!-- Top-left LiME i logo -->
+  <!-- Top-left LiME buttons -->
   <div class="floating-logo">
     <a href="https://www.limenetwork.dev/">
       <img src="./lime-logo-nobg.png" alt="LiME" onerror="this.style.display='none'; this.parentElement.innerText='i';" />
@@ -1085,12 +1084,16 @@
                   <p class="tagline">Your favorite bug fixer</p>
                 </div>
 
-
                 <div class="player-slot">
                   <div class="vinyl-player" id="spotify-vinyl-player">
 
                     <div class="vinyl-top-wrap">
                       <svg viewBox="0 0 128 128" class="vinyl-disc-lg">
+                        <defs>
+                          <clipPath id="disc-clip-lg">
+                            <circle cx="64" cy="64" r="64"></circle>
+                          </clipPath>
+                        </defs>
                         <rect width="128" height="128" fill="black"></rect>
                         <circle cx="20" cy="20" r="2" fill="white"></circle>
                         <circle cx="40" cy="30" r="2" fill="white"></circle>
@@ -1105,15 +1108,20 @@
                         <path d="M0 128 Q32 32 64 128 T128 128" fill="rebeccapurple" stroke="black" stroke-width="1"></path>
                         <path d="M0 128 Q16 64 32 128 T64 128" fill="#99001a" stroke="black" stroke-width="1"></path>
                         <path d="M64 128 Q80 64 96 128 T128 128" fill="mediumpurple" stroke="black" stroke-width="1"></path>
+                        <image id="sp-art-lg" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#disc-clip-lg)" style="display: none;"></image>
                       </svg>
                       <div class="vinyl-center-lg"></div>
                     </div>
-
 
                     <div class="vinyl-card-body">
                       <div class="vinyl-top-row">
                         <div class="vinyl-corner-disc-wrap">
                           <svg viewBox="0 0 128 128" class="vinyl-disc-sm">
+                            <defs>
+                              <clipPath id="disc-clip-sm">
+                                <circle cx="64" cy="64" r="64"></circle>
+                              </clipPath>
+                            </defs>
                             <rect width="128" height="128" fill="black"></rect>
                             <circle cx="20" cy="20" r="2" fill="white"></circle>
                             <circle cx="40" cy="30" r="2" fill="white"></circle>
@@ -1128,6 +1136,7 @@
                             <path d="M0 128 Q32 32 64 128 T128 128" fill="rebeccapurple" stroke="black" stroke-width="1"></path>
                             <path d="M0 128 Q16 64 32 128 T64 128" fill="#99001a" stroke="black" stroke-width="1"></path>
                             <path d="M64 128 Q80 64 96 128 T128 128" fill="mediumpurple" stroke="black" stroke-width="1"></path>
+                            <image id="sp-art-sm" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#disc-clip-sm)" style="display: none;"></image>
                           </svg>
                           <div class="vinyl-center-sm"></div>
                         </div>
@@ -1208,11 +1217,9 @@
                     </div>
                   </div>
                 </div>
-                <!-- End Music Player -->
 
               </div>
             </div>
-
 
             <div class="socials-bar">
 
@@ -1263,7 +1270,6 @@
               </div>
 
             </div>
- 
 
           </div>
         </div>
@@ -1277,7 +1283,7 @@
       </div>
     </div>
 
-    <!-- Bio cards  2-->
+    <!-- Bio cards 2 -->
     <div class="cards-wrapper">
       <div class="cards-grid">
 
@@ -1335,10 +1341,14 @@
   </div>
 
   <script>
-    // Savageangel7749's Discord ID for lanyard
+    // I broke the music disc, had ai fix it
     const USER_ID = "776526576728539206";
     let spotifyData = null;
+    let heartbeatTimer = null;
 
+    const vinylPlayer = document.getElementById("spotify-vinyl-player");
+    const spArtLg = document.getElementById("sp-art-lg");
+    const spArtSm = document.getElementById("sp-art-sm");
     const spTitle = document.getElementById("sp-title");
     const spArtist = document.getElementById("sp-artist");
     const spCurrent = document.getElementById("sp-current");
@@ -1347,7 +1357,7 @@
     const playStatus = document.getElementById("playStatus");
     const spPlayBtn = document.getElementById("sp-play-btn");
 
-    // Clicking Play/Pause opens the current spotify track if playing lik emine -Earth
+    // Clicking Play/Pause opens the current spotify track like mine -Earth
     spPlayBtn.addEventListener("click", () => {
       if (spotifyData && spotifyData.track_id) {
         window.open(`https://open.spotify.com/track/${spotifyData.track_id}`, "_blank");
@@ -1363,7 +1373,6 @@
 
     function updateProfile(d) {
       if (!d) return;
-
 
       if (d.discord_user && d.discord_user.avatar) {
         const avatarHash = d.discord_user.avatar;
@@ -1384,6 +1393,19 @@
         spArtist.title = spotifyData.artist;
         playStatus.checked = true;
         spPlayBtn.title = `Listen to ${spotifyData.song} on Spotify`;
+        vinylPlayer.classList.add("is-playing");
+
+        if (spotifyData.album_art_url) {
+          spArtLg.setAttribute("href", spotifyData.album_art_url);
+          spArtLg.style.display = "block";
+          spArtSm.setAttribute("href", spotifyData.album_art_url);
+          spArtSm.style.display = "block";
+        } else {
+          spArtLg.removeAttribute("href");
+          spArtLg.style.display = "none";
+          spArtSm.removeAttribute("href");
+          spArtSm.style.display = "none";
+        }
       } else {
         spTitle.innerText = "Not Playing";
         spArtist.innerText = "No music";
@@ -1392,6 +1414,12 @@
         spRange.value = 0;
         playStatus.checked = false;
         spPlayBtn.title = "No song currently playing";
+        vinylPlayer.classList.remove("is-playing");
+
+        spArtLg.removeAttribute("href");
+        spArtLg.style.display = "none";
+        spArtSm.removeAttribute("href");
+        spArtSm.style.display = "none";
       }
     }
 
@@ -1403,7 +1431,8 @@
 
         if (data.op === 1) {
           socket.send(JSON.stringify({ op: 2, d: { subscribe_to_id: USER_ID } }));
-          setInterval(() => {
+          clearInterval(heartbeatTimer);
+          heartbeatTimer = setInterval(() => {
             if (socket.readyState === WebSocket.OPEN) {
               socket.send(JSON.stringify({ op: 3 }));
             }
@@ -1414,11 +1443,12 @@
       };
 
       socket.onclose = () => {
+        clearInterval(heartbeatTimer);
         setTimeout(connectLanyard, 5000);
       };
     }
 
-    // Live Spotify progress bar tick
+    // Live spotify bar
     setInterval(() => {
       if (spotifyData && spotifyData.timestamps) {
         const now = Date.now();
